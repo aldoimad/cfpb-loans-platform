@@ -19,6 +19,7 @@ Date type: date_received and date_sent_to_company are BSON Date values at
 midnight UTC is a convention; it enables native range queries and $dateTrunc.
 """
 from pymongo import ASCENDING, IndexModel
+from pymongo.errors import OperationFailure
 
 COMPLAINTS_VALIDATOR = {
     "$jsonSchema": {
@@ -71,7 +72,10 @@ def ensure_complaints_collection(db):
     if "complaints" not in db.list_collection_names():
         db.create_collection("complaints", validator=COMPLAINTS_VALIDATOR, validationLevel="strict")
     else:
-        db.command("collMod", "complaints", validator=COMPLAINTS_VALIDATOR, validationLevel="strict")
+        try:
+            db.command("collMod", "complaints", validator=COMPLAINTS_VALIDATOR, validationLevel="strict")
+        except OperationFailure:
+            pass  # some managed tiers restrict collMod; the validator set at creation stays in force
 
 
 def ensure_indexes(db):

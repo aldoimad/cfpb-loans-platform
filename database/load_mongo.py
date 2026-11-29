@@ -25,6 +25,7 @@ import pandas as pd
 import pyarrow.dataset as ds
 from bson.int64 import Int64
 from pymongo import DeleteOne, ReplaceOne
+from pymongo.errors import OperationFailure
 
 from config.settings import get_settings
 from database.mongo_schema import AGG_INDEXES, ensure_complaints_collection, ensure_indexes
@@ -122,7 +123,14 @@ def load_aggregates(db, curated_dir: Path) -> dict:
         db[tmp].drop()
         if docs:
             db[tmp].insert_many(docs, ordered=False)
-        db[tmp].rename(name, dropTarget=True)
+        try:
+            db[tmp].rename(name, dropTarget=True)  # atomic swap where the server allows it
+        except OperationFailure:
+            # fallback for tiers that restrict renameCollection: replace contents in place
+            db[name].delete_many({})
+            if docs:
+                db[name].insert_many(docs, ordered=False)
+            db[tmp].drop()
         if name in AGG_INDEXES:
             db[name].create_indexes(AGG_INDEXES[name])
         out[name] = len(docs)

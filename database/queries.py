@@ -38,7 +38,9 @@ class Filters:
 
 
 def _run(db, pipeline):
-    return list(db.complaints.aggregate(pipeline, allowDiskUse=True))
+    # No allowDiskUse: MongoDB Atlas free (M0) clusters reject it, and every
+    # pipeline here groups to a few hundred rows, far below the 100 MB stage limit.
+    return list(db.complaints.aggregate(pipeline))
 
 
 # Q1 headline measures -----------------------------------------------------------
