@@ -1,0 +1,245 @@
+[
+ {
+  "_id": "load-20261129T221502Z-540ec4",
+  "started_at": {
+   "$date": "2026-11-29T22:15:02.596Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:15:21.091Z"
+  },
+  "source_curation_run": "spark-20261129T221148Z-full",
+  "complaints": {
+   "input": 192869,
+   "inserted": 192869,
+   "replaced": 0,
+   "unchanged": 0,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T221528Z-3d59ac",
+  "started_at": {
+   "$date": "2026-11-29T22:15:28.089Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:15:34.305Z"
+  },
+  "source_curation_run": "spark-20261129T221148Z-full",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 0,
+   "unchanged": 192869,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T221739Z-098f95",
+  "started_at": {
+   "$date": "2026-11-29T22:17:39.918Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:17:46.526Z"
+  },
+  "source_curation_run": "spark-20261129T221603Z-full",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 0,
+   "unchanged": 192869,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T221808Z-7133b2",
+  "started_at": {
+   "$date": "2026-11-29T22:18:08.797Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:18:31.943Z"
+  },
+  "source_curation_run": "spark-20261129T221603Z-full",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 192869,
+   "unchanged": 0,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T221832Z-7df1c4",
+  "started_at": {
+   "$date": "2026-11-29T22:18:32.997Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:18:42.882Z"
+  },
+  "source_curation_run": "spark-20261129T221603Z-full",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 0,
+   "unchanged": 192869,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T222123Z-05715d",
+  "started_at": {
+   "$date": "2026-11-29T22:21:23.180Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:21:33.163Z"
+  },
+  "source_curation_run": "spark-20261129T222018Z-incremental",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 2683,
+   "unchanged": 190186,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T222239Z-9165c9",
+  "started_at": {
+   "$date": "2026-11-29T22:22:39.936Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:22:49.979Z"
+  },
+  "source_curation_run": "spark-20261129T222140Z-incremental",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 0,
+   "unchanged": 192869,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T222356Z-8a0424",
+  "started_at": {
+   "$date": "2026-11-29T22:23:56.024Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:24:06.509Z"
+  },
+  "source_curation_run": "spark-20261129T222257Z-incremental",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 2683,
+   "unchanged": 190186,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ },
+ {
+  "_id": "load-20261129T224019Z-32897e",
+  "started_at": {
+   "$date": "2026-11-29T22:40:19.427Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:40:30.073Z"
+  },
+  "source_curation_run": "spark-20261129T223831Z-full",
+  "complaints": {
+   "input": 192869,
+   "inserted": 0,
+   "replaced": 2683,
+   "unchanged": 190186,
+   "deleted": 0,
+   "collection_count": 192869
+  },
+  "aggregates": {
+   "agg_channel": 146,
+   "agg_company": 3038,
+   "agg_issue": 1535,
+   "agg_monthly": 708,
+   "agg_response": 412,
+   "agg_state": 1672
+  },
+  "status": "success"
+ }
+]

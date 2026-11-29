@@ -1,0 +1,63 @@
+[
+ {
+  "_id": "cfpb_api_high_water_mark",
+  "field": "date_received",
+  "history": [
+   {
+    "value": "2026-11-29",
+    "run_id": "full-20261129T220201Z-69b3b1",
+    "at": {
+     "$date": "2026-11-29T22:03:28.046Z"
+    }
+   },
+   {
+    "value": "2026-11-29",
+    "run_id": "api-20261129T222005Z-bb6ecf",
+    "at": {
+     "$date": "2026-11-29T22:20:11.511Z"
+    }
+   },
+   {
+    "value": "2026-11-29",
+    "run_id": "api-20261129T222252Z-72c8d9",
+    "at": {
+     "$date": "2026-11-29T22:22:52.408Z"
+    }
+   }
+  ],
+  "updated_at": {
+   "$date": "2026-11-29T22:22:52.408Z"
+  },
+  "updated_by_run": "api-20261129T222252Z-72c8d9",
+  "value": "2026-11-29"
+ },
+ {
+  "_id": "latest_curation",
+  "at": {
+   "$date": "2026-11-29T22:40:18.222Z"
+  },
+  "curated": 192869,
+  "latest_date_received": "2026-11-27",
+  "mode": "full",
+  "run_id": "spark-20261129T223831Z-full",
+  "status": "pass"
+ },
+ {
+  "_id": "serving_refresh",
+  "at": {
+   "$date": "2026-11-29T22:40:30.073Z"
+  },
+  "complaints": 192869,
+  "latest_date_received": "2026-11-27",
+  "load_run_id": "load-20261129T224019Z-32897e",
+  "quality_status": "pass",
+  "source_curation_run": "spark-20261129T223831Z-full"
+ },
+ {
+  "_id": "processed_api_runs",
+  "runs": [
+   "api-20261129T222005Z-bb6ecf",
+   "api-20261129T222252Z-72c8d9"
+  ]
+ }
+]

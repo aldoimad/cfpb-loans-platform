@@ -1,0 +1,89 @@
+{
+  "option_number": 6,
+  "option_name": "Vehicle loans and personal loans (excluding payday loans)",
+  "analytical_focus": "Compare the two loan products by issue profile and company response.",
+  "notes": [
+    "Source labels (product, sub_product, issue, sub_issue) are always preserved unchanged in the curated layer.",
+    "loan_group, loan_type and issue_family are analytical categories added by this project.",
+    "Rules are evaluated in order; the first matching rule decides. A record matching no rule is filtered out of scope (not rejected).",
+    "Title loans are excluded from both groups: they are short-term, vehicle-title-secured loans that the CFPB files with payday products, and they are neither a conventional vehicle purchase/lease loan nor an unsecured personal loan. Excluding them keeps the two comparison groups clean. They are reported in the reconciliation as 'excluded_title_loan'."
+  ],
+  "product_rules": [
+    {"product": "Vehicle loan or lease", "sub_product": "Loan", "loan_group": "Vehicle loan", "loan_type": "Vehicle loan"},
+    {"product": "Vehicle loan or lease", "sub_product": "Lease", "loan_group": "Vehicle loan", "loan_type": "Vehicle lease"},
+    {"product": "Vehicle loan or lease", "sub_product": "Title loan", "exclude_reason": "excluded_title_loan"},
+    {"product": "Consumer Loan", "sub_product": "Vehicle loan", "loan_group": "Vehicle loan", "loan_type": "Vehicle loan"},
+    {"product": "Consumer Loan", "sub_product": "Vehicle lease", "loan_group": "Vehicle loan", "loan_type": "Vehicle lease"},
+    {"product": "Consumer Loan", "sub_product": "Installment loan", "loan_group": "Personal loan", "loan_type": "Installment loan"},
+    {"product": "Consumer Loan", "sub_product": "Personal line of credit", "loan_group": "Personal loan", "loan_type": "Personal line of credit"},
+    {"product": "Consumer Loan", "sub_product": "Title loan", "exclude_reason": "excluded_title_loan"},
+    {"product": "Consumer Loan", "sub_product": "Pawn loan", "exclude_reason": "excluded_pawn_or_advance"},
+    {"product": "Payday loan, title loan, or personal loan", "sub_product": "Installment loan", "loan_group": "Personal loan", "loan_type": "Installment loan"},
+    {"product": "Payday loan, title loan, or personal loan", "sub_product": "Personal line of credit", "loan_group": "Personal loan", "loan_type": "Personal line of credit"},
+    {"product": "Payday loan, title loan, or personal loan", "sub_product": "Payday loan", "exclude_reason": "excluded_payday"},
+    {"product": "Payday loan, title loan, or personal loan", "sub_product": "Title loan", "exclude_reason": "excluded_title_loan"},
+    {"product": "Payday loan, title loan, or personal loan", "sub_product": "Pawn loan", "exclude_reason": "excluded_pawn_or_advance"},
+    {"product": "Payday loan, title loan, or personal loan", "sub_product": null, "exclude_reason": "excluded_missing_sub_product"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Installment loan", "loan_group": "Personal loan", "loan_type": "Installment loan"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Personal line of credit", "loan_group": "Personal loan", "loan_type": "Personal line of credit"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Payday loan", "exclude_reason": "excluded_payday"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Title loan", "exclude_reason": "excluded_title_loan"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Pawn loan", "exclude_reason": "excluded_pawn_or_advance"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Earned wage access", "exclude_reason": "excluded_pawn_or_advance"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Other advances of future income", "exclude_reason": "excluded_pawn_or_advance"},
+    {"product": "Payday loan, title loan, personal loan, or advance loan", "sub_product": "Tax refund anticipation loan or check", "exclude_reason": "excluded_pawn_or_advance"},
+    {"product": "Payday loan", "sub_product": "*", "exclude_reason": "excluded_payday"}
+  ],
+  "product_taxonomy_era": {
+    "Consumer Loan": "2012-2017 taxonomy",
+    "Payday loan, title loan, or personal loan": "2017-2023 taxonomy",
+    "Payday loan, title loan, personal loan, or advance loan": "2023+ taxonomy",
+    "Vehicle loan or lease": "2017+ taxonomy"
+  },
+  "issue_family": {
+    "Shopping for a loan or lease": "Obtaining the loan",
+    "Taking out the loan or lease": "Obtaining the loan",
+    "Shopping for a line of credit": "Obtaining the loan",
+    "Getting a loan or lease": "Obtaining the loan",
+    "Getting the loan": "Obtaining the loan",
+    "Getting a line of credit": "Obtaining the loan",
+
+    "Managing the loan or lease": "Managing the loan and payments",
+    "Managing the line of credit": "Managing the loan and payments",
+    "Problem when making payments": "Managing the loan and payments",
+    "Account terms and changes": "Managing the loan and payments",
+    "Credit limit changed": "Managing the loan and payments",
+    "Problem with cash advance": "Managing the loan and payments",
+
+    "Charged fees or interest you didn't expect": "Unexpected fees or interest",
+
+    "Problems when you are unable to pay": "Payment difficulty and repossession",
+    "Struggling to pay your loan": "Payment difficulty and repossession",
+    "Repossession": "Payment difficulty and repossession",
+
+    "Problems at the end of the loan or lease": "End of loan and payoff",
+    "Problem with the payoff process at the end of the loan": "End of loan and payoff",
+
+    "Problem with additional add-on products or services": "Add-on products",
+
+    "Incorrect information on your report": "Credit reporting",
+    "Improper use of your report": "Credit reporting",
+    "Problem with a company's investigation into an existing problem": "Credit reporting",
+    "Problem with a credit reporting company's investigation into an existing problem": "Credit reporting",
+    "Credit monitoring or identity theft protection services": "Credit reporting",
+    "Problem with credit report or credit score": "Credit reporting",
+    "Problem with fraud alerts or security freezes": "Credit reporting",
+    "Unable to get your credit report or credit score": "Credit reporting"
+  },
+  "issue_family_default": "Other / unmapped",
+  "response_outcome": {
+    "Closed with monetary relief": "Relief (monetary)",
+    "Closed with non-monetary relief": "Relief (non-monetary)",
+    "Closed with relief": "Relief (unspecified, pre-2013 label)",
+    "Closed with explanation": "Explanation only",
+    "Closed without relief": "Closed without relief (pre-2013 label)",
+    "Closed": "Closed (no detail, pre-2013 label)",
+    "In progress": "In progress",
+    "Untimely response": "Untimely response"
+  }
+}

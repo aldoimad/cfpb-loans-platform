@@ -1,0 +1,1201 @@
+[
+ {
+  "_id": "full-20261129T220201Z-69b3b1",
+  "run_id": "full-20261129T220201Z-69b3b1",
+  "run_type": "full_load",
+  "status": "success",
+  "started_at": {
+   "$date": "2026-11-29T22:02:01.050Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:03:28.054Z"
+  },
+  "source": "/home/claude/data_in/complaints_csv.zip",
+  "ingest_date": "2026-11-29",
+  "source_endpoint": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+  "raw_object_paths": [
+   "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv.zip",
+   "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+   "raw/cfpb/full_load/ingest_date=2026-11-29/manifest.json"
+  ],
+  "raw_prefix": "raw/cfpb/full_load/ingest_date=2026-11-29",
+  "record_count": 19529608,
+  "retry_count": 0
+ },
+ {
+  "_id": "api-20261129T222005Z-bb6ecf",
+  "run_id": "api-20261129T222005Z-bb6ecf",
+  "run_type": "api_incremental",
+  "status": "success",
+  "started_at": {
+   "$date": "2026-11-29T22:20:05.133Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:20:11.517Z"
+  },
+  "source_endpoint": "http://127.0.0.1:8765/",
+  "parameters": {
+   "products": [
+    "Vehicle loan or lease",
+    "Payday loan, title loan, personal loan, or advance loan",
+    "Payday loan, title loan, or personal loan"
+   ],
+   "page_size": 100,
+   "sort": "created_date_desc",
+   "overlap_days": 30,
+   "max_window_days": 45,
+   "date_field": "date_received"
+  },
+  "window": {
+   "start": "2026-10-30",
+   "end": "2026-11-29"
+  },
+  "high_water_mark_before": "2026-11-29",
+  "raw_prefix": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf",
+  "ingest_date": "2026-11-29",
+  "manual_window": false,
+  "high_water_mark_after": "2026-11-29",
+  "pages": 46,
+  "pagination_state": [
+   {
+    "day": "2026-10-30",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 163,
+    "http_status": 200,
+    "retries": 2,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-10-30_p0000.json"
+   },
+   {
+    "day": "2026-10-30",
+    "page": 1,
+    "frm": 100,
+    "returned": 63,
+    "total_hits": 163,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-10-30_p0001.json"
+   },
+   {
+    "day": "2026-10-31",
+    "page": 0,
+    "frm": 0,
+    "returned": 81,
+    "total_hits": 81,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-10-31_p0000.json"
+   },
+   {
+    "day": "2026-11-01",
+    "page": 0,
+    "frm": 0,
+    "returned": 66,
+    "total_hits": 66,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-01_p0000.json"
+   },
+   {
+    "day": "2026-11-02",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 166,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-02_p0000.json"
+   },
+   {
+    "day": "2026-11-02",
+    "page": 1,
+    "frm": 100,
+    "returned": 66,
+    "total_hits": 166,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-02_p0001.json"
+   },
+   {
+    "day": "2026-11-03",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 202,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-03_p0000.json"
+   },
+   {
+    "day": "2026-11-03",
+    "page": 1,
+    "frm": 100,
+    "returned": 100,
+    "total_hits": 202,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-03_p0001.json"
+   },
+   {
+    "day": "2026-11-03",
+    "page": 2,
+    "frm": 200,
+    "returned": 2,
+    "total_hits": 202,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-03_p0002.json"
+   },
+   {
+    "day": "2026-11-04",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 193,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-04_p0000.json"
+   },
+   {
+    "day": "2026-11-04",
+    "page": 1,
+    "frm": 100,
+    "returned": 93,
+    "total_hits": 193,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-04_p0001.json"
+   },
+   {
+    "day": "2026-11-05",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 205,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-05_p0000.json"
+   },
+   {
+    "day": "2026-11-05",
+    "page": 1,
+    "frm": 100,
+    "returned": 100,
+    "total_hits": 205,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-05_p0001.json"
+   },
+   {
+    "day": "2026-11-05",
+    "page": 2,
+    "frm": 200,
+    "returned": 5,
+    "total_hits": 205,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-05_p0002.json"
+   },
+   {
+    "day": "2026-11-06",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 186,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-06_p0000.json"
+   },
+   {
+    "day": "2026-11-06",
+    "page": 1,
+    "frm": 100,
+    "returned": 86,
+    "total_hits": 186,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-06_p0001.json"
+   },
+   {
+    "day": "2026-11-07",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 117,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-07_p0000.json"
+   },
+   {
+    "day": "2026-11-07",
+    "page": 1,
+    "frm": 100,
+    "returned": 17,
+    "total_hits": 117,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-07_p0001.json"
+   },
+   {
+    "day": "2026-11-08",
+    "page": 0,
+    "frm": 0,
+    "returned": 68,
+    "total_hits": 68,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-08_p0000.json"
+   },
+   {
+    "day": "2026-11-09",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 176,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-09_p0000.json"
+   },
+   {
+    "day": "2026-11-09",
+    "page": 1,
+    "frm": 100,
+    "returned": 76,
+    "total_hits": 176,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-09_p0001.json"
+   },
+   {
+    "day": "2026-11-10",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 194,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-10_p0000.json"
+   },
+   {
+    "day": "2026-11-10",
+    "page": 1,
+    "frm": 100,
+    "returned": 94,
+    "total_hits": 194,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-10_p0001.json"
+   },
+   {
+    "day": "2026-11-11",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 152,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-11_p0000.json"
+   },
+   {
+    "day": "2026-11-11",
+    "page": 1,
+    "frm": 100,
+    "returned": 52,
+    "total_hits": 152,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-11_p0001.json"
+   },
+   {
+    "day": "2026-11-12",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 164,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-12_p0000.json"
+   },
+   {
+    "day": "2026-11-12",
+    "page": 1,
+    "frm": 100,
+    "returned": 64,
+    "total_hits": 164,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-12_p0001.json"
+   },
+   {
+    "day": "2026-11-13",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 191,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-13_p0000.json"
+   },
+   {
+    "day": "2026-11-13",
+    "page": 1,
+    "frm": 100,
+    "returned": 91,
+    "total_hits": 191,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-13_p0001.json"
+   },
+   {
+    "day": "2026-11-14",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 110,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-14_p0000.json"
+   },
+   {
+    "day": "2026-11-14",
+    "page": 1,
+    "frm": 100,
+    "returned": 10,
+    "total_hits": 110,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-14_p0001.json"
+   },
+   {
+    "day": "2026-11-15",
+    "page": 0,
+    "frm": 0,
+    "returned": 44,
+    "total_hits": 44,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-15_p0000.json"
+   },
+   {
+    "day": "2026-11-16",
+    "page": 0,
+    "frm": 0,
+    "returned": 80,
+    "total_hits": 80,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-16_p0000.json"
+   },
+   {
+    "day": "2026-11-17",
+    "page": 0,
+    "frm": 0,
+    "returned": 67,
+    "total_hits": 67,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-17_p0000.json"
+   },
+   {
+    "day": "2026-11-18",
+    "page": 0,
+    "frm": 0,
+    "returned": 60,
+    "total_hits": 60,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-18_p0000.json"
+   },
+   {
+    "day": "2026-11-19",
+    "page": 0,
+    "frm": 0,
+    "returned": 56,
+    "total_hits": 56,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-19_p0000.json"
+   },
+   {
+    "day": "2026-11-20",
+    "page": 0,
+    "frm": 0,
+    "returned": 51,
+    "total_hits": 51,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-20_p0000.json"
+   },
+   {
+    "day": "2026-11-21",
+    "page": 0,
+    "frm": 0,
+    "returned": 28,
+    "total_hits": 28,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-21_p0000.json"
+   },
+   {
+    "day": "2026-11-22",
+    "page": 0,
+    "frm": 0,
+    "returned": 18,
+    "total_hits": 18,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-22_p0000.json"
+   },
+   {
+    "day": "2026-11-23",
+    "page": 0,
+    "frm": 0,
+    "returned": 31,
+    "total_hits": 31,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-23_p0000.json"
+   },
+   {
+    "day": "2026-11-24",
+    "page": 0,
+    "frm": 0,
+    "returned": 37,
+    "total_hits": 37,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-24_p0000.json"
+   },
+   {
+    "day": "2026-11-25",
+    "page": 0,
+    "frm": 0,
+    "returned": 30,
+    "total_hits": 30,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-25_p0000.json"
+   },
+   {
+    "day": "2026-11-26",
+    "page": 0,
+    "frm": 0,
+    "returned": 6,
+    "total_hits": 6,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-26_p0000.json"
+   },
+   {
+    "day": "2026-11-27",
+    "page": 0,
+    "frm": 0,
+    "returned": 6,
+    "total_hits": 6,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-27_p0000.json"
+   },
+   {
+    "day": "2026-11-28",
+    "page": 0,
+    "frm": 0,
+    "returned": 0,
+    "total_hits": 0,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-28_p0000.json"
+   },
+   {
+    "day": "2026-11-29",
+    "page": 0,
+    "frm": 0,
+    "returned": 0,
+    "total_hits": 0,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-29_p0000.json"
+   }
+  ],
+  "raw_object_paths": [
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-10-30_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-10-30_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-10-31_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-01_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-02_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-02_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-03_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-03_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-03_p0002.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-04_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-04_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-05_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-05_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-05_p0002.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-06_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-06_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-07_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-07_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-08_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-09_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-09_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-10_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-10_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-11_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-11_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-12_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-12_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-13_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-13_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-14_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-14_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-15_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-16_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-17_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-18_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-19_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-20_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-21_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-22_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-23_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-24_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-25_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-26_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-27_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-28_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/response_2026-11-29_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf/manifest.json"
+  ],
+  "record_count": 2948,
+  "retry_count": 2
+ },
+ {
+  "_id": "api-20261129T222252Z-72c8d9",
+  "run_id": "api-20261129T222252Z-72c8d9",
+  "run_type": "api_incremental",
+  "status": "success",
+  "started_at": {
+   "$date": "2026-11-29T22:22:52.031Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:22:52.413Z"
+  },
+  "source_endpoint": "http://127.0.0.1:8765/",
+  "parameters": {
+   "products": [
+    "Vehicle loan or lease",
+    "Payday loan, title loan, personal loan, or advance loan",
+    "Payday loan, title loan, or personal loan"
+   ],
+   "page_size": 100,
+   "sort": "created_date_desc",
+   "overlap_days": 30,
+   "max_window_days": 45,
+   "date_field": "date_received"
+  },
+  "window": {
+   "start": "2026-10-30",
+   "end": "2026-11-29"
+  },
+  "high_water_mark_before": "2026-11-29",
+  "raw_prefix": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9",
+  "ingest_date": "2026-11-29",
+  "manual_window": false,
+  "high_water_mark_after": "2026-11-29",
+  "pages": 46,
+  "pagination_state": [
+   {
+    "day": "2026-10-30",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 163,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-10-30_p0000.json"
+   },
+   {
+    "day": "2026-10-30",
+    "page": 1,
+    "frm": 100,
+    "returned": 63,
+    "total_hits": 163,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-10-30_p0001.json"
+   },
+   {
+    "day": "2026-10-31",
+    "page": 0,
+    "frm": 0,
+    "returned": 81,
+    "total_hits": 81,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-10-31_p0000.json"
+   },
+   {
+    "day": "2026-11-01",
+    "page": 0,
+    "frm": 0,
+    "returned": 66,
+    "total_hits": 66,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-01_p0000.json"
+   },
+   {
+    "day": "2026-11-02",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 166,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-02_p0000.json"
+   },
+   {
+    "day": "2026-11-02",
+    "page": 1,
+    "frm": 100,
+    "returned": 66,
+    "total_hits": 166,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-02_p0001.json"
+   },
+   {
+    "day": "2026-11-03",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 202,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-03_p0000.json"
+   },
+   {
+    "day": "2026-11-03",
+    "page": 1,
+    "frm": 100,
+    "returned": 100,
+    "total_hits": 202,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-03_p0001.json"
+   },
+   {
+    "day": "2026-11-03",
+    "page": 2,
+    "frm": 200,
+    "returned": 2,
+    "total_hits": 202,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-03_p0002.json"
+   },
+   {
+    "day": "2026-11-04",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 193,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-04_p0000.json"
+   },
+   {
+    "day": "2026-11-04",
+    "page": 1,
+    "frm": 100,
+    "returned": 93,
+    "total_hits": 193,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-04_p0001.json"
+   },
+   {
+    "day": "2026-11-05",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 205,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-05_p0000.json"
+   },
+   {
+    "day": "2026-11-05",
+    "page": 1,
+    "frm": 100,
+    "returned": 100,
+    "total_hits": 205,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-05_p0001.json"
+   },
+   {
+    "day": "2026-11-05",
+    "page": 2,
+    "frm": 200,
+    "returned": 5,
+    "total_hits": 205,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-05_p0002.json"
+   },
+   {
+    "day": "2026-11-06",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 186,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-06_p0000.json"
+   },
+   {
+    "day": "2026-11-06",
+    "page": 1,
+    "frm": 100,
+    "returned": 86,
+    "total_hits": 186,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-06_p0001.json"
+   },
+   {
+    "day": "2026-11-07",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 117,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-07_p0000.json"
+   },
+   {
+    "day": "2026-11-07",
+    "page": 1,
+    "frm": 100,
+    "returned": 17,
+    "total_hits": 117,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-07_p0001.json"
+   },
+   {
+    "day": "2026-11-08",
+    "page": 0,
+    "frm": 0,
+    "returned": 68,
+    "total_hits": 68,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-08_p0000.json"
+   },
+   {
+    "day": "2026-11-09",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 176,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-09_p0000.json"
+   },
+   {
+    "day": "2026-11-09",
+    "page": 1,
+    "frm": 100,
+    "returned": 76,
+    "total_hits": 176,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-09_p0001.json"
+   },
+   {
+    "day": "2026-11-10",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 194,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-10_p0000.json"
+   },
+   {
+    "day": "2026-11-10",
+    "page": 1,
+    "frm": 100,
+    "returned": 94,
+    "total_hits": 194,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-10_p0001.json"
+   },
+   {
+    "day": "2026-11-11",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 152,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-11_p0000.json"
+   },
+   {
+    "day": "2026-11-11",
+    "page": 1,
+    "frm": 100,
+    "returned": 52,
+    "total_hits": 152,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-11_p0001.json"
+   },
+   {
+    "day": "2026-11-12",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 164,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-12_p0000.json"
+   },
+   {
+    "day": "2026-11-12",
+    "page": 1,
+    "frm": 100,
+    "returned": 64,
+    "total_hits": 164,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-12_p0001.json"
+   },
+   {
+    "day": "2026-11-13",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 191,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-13_p0000.json"
+   },
+   {
+    "day": "2026-11-13",
+    "page": 1,
+    "frm": 100,
+    "returned": 91,
+    "total_hits": 191,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-13_p0001.json"
+   },
+   {
+    "day": "2026-11-14",
+    "page": 0,
+    "frm": 0,
+    "returned": 100,
+    "total_hits": 110,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-14_p0000.json"
+   },
+   {
+    "day": "2026-11-14",
+    "page": 1,
+    "frm": 100,
+    "returned": 10,
+    "total_hits": 110,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-14_p0001.json"
+   },
+   {
+    "day": "2026-11-15",
+    "page": 0,
+    "frm": 0,
+    "returned": 44,
+    "total_hits": 44,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-15_p0000.json"
+   },
+   {
+    "day": "2026-11-16",
+    "page": 0,
+    "frm": 0,
+    "returned": 80,
+    "total_hits": 80,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-16_p0000.json"
+   },
+   {
+    "day": "2026-11-17",
+    "page": 0,
+    "frm": 0,
+    "returned": 67,
+    "total_hits": 67,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-17_p0000.json"
+   },
+   {
+    "day": "2026-11-18",
+    "page": 0,
+    "frm": 0,
+    "returned": 60,
+    "total_hits": 60,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-18_p0000.json"
+   },
+   {
+    "day": "2026-11-19",
+    "page": 0,
+    "frm": 0,
+    "returned": 56,
+    "total_hits": 56,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-19_p0000.json"
+   },
+   {
+    "day": "2026-11-20",
+    "page": 0,
+    "frm": 0,
+    "returned": 51,
+    "total_hits": 51,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-20_p0000.json"
+   },
+   {
+    "day": "2026-11-21",
+    "page": 0,
+    "frm": 0,
+    "returned": 28,
+    "total_hits": 28,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-21_p0000.json"
+   },
+   {
+    "day": "2026-11-22",
+    "page": 0,
+    "frm": 0,
+    "returned": 18,
+    "total_hits": 18,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-22_p0000.json"
+   },
+   {
+    "day": "2026-11-23",
+    "page": 0,
+    "frm": 0,
+    "returned": 31,
+    "total_hits": 31,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-23_p0000.json"
+   },
+   {
+    "day": "2026-11-24",
+    "page": 0,
+    "frm": 0,
+    "returned": 37,
+    "total_hits": 37,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-24_p0000.json"
+   },
+   {
+    "day": "2026-11-25",
+    "page": 0,
+    "frm": 0,
+    "returned": 30,
+    "total_hits": 30,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-25_p0000.json"
+   },
+   {
+    "day": "2026-11-26",
+    "page": 0,
+    "frm": 0,
+    "returned": 6,
+    "total_hits": 6,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-26_p0000.json"
+   },
+   {
+    "day": "2026-11-27",
+    "page": 0,
+    "frm": 0,
+    "returned": 6,
+    "total_hits": 6,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-27_p0000.json"
+   },
+   {
+    "day": "2026-11-28",
+    "page": 0,
+    "frm": 0,
+    "returned": 0,
+    "total_hits": 0,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-28_p0000.json"
+   },
+   {
+    "day": "2026-11-29",
+    "page": 0,
+    "frm": 0,
+    "returned": 0,
+    "total_hits": 0,
+    "http_status": 200,
+    "retries": 0,
+    "key": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-29_p0000.json"
+   }
+  ],
+  "raw_object_paths": [
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-10-30_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-10-30_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-10-31_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-01_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-02_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-02_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-03_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-03_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-03_p0002.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-04_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-04_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-05_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-05_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-05_p0002.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-06_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-06_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-07_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-07_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-08_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-09_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-09_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-10_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-10_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-11_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-11_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-12_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-12_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-13_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-13_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-14_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-14_p0001.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-15_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-16_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-17_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-18_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-19_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-20_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-21_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-22_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-23_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-24_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-25_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-26_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-27_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-28_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/response_2026-11-29_p0000.json",
+   "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222252Z-72c8d9/manifest.json"
+  ],
+  "record_count": 2948,
+  "retry_count": 0
+ },
+ {
+  "_id": "api-20261129T222413Z-3e6a6c",
+  "run_id": "api-20261129T222413Z-3e6a6c",
+  "run_type": "api_incremental",
+  "status": "failed",
+  "started_at": {
+   "$date": "2026-11-29T22:24:13.305Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:24:19.316Z"
+  },
+  "source_endpoint": "http://127.0.0.1:8765/",
+  "parameters": {
+   "products": [
+    "Vehicle loan or lease",
+    "Payday loan, title loan, personal loan, or advance loan",
+    "Payday loan, title loan, or personal loan"
+   ],
+   "page_size": 500,
+   "sort": "created_date_desc",
+   "overlap_days": 30,
+   "max_window_days": 45,
+   "date_field": "date_received"
+  },
+  "window": {
+   "start": "2026-10-30",
+   "end": "2026-11-29"
+  },
+  "high_water_mark_before": "2026-11-29",
+  "raw_prefix": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222413Z-3e6a6c",
+  "ingest_date": "2026-11-29",
+  "manual_window": false,
+  "error": "CollectorError('giving up after 2 retries (HTTP 503)')",
+  "high_water_mark_after": "2026-11-29",
+  "pages": 0,
+  "pagination_state": [],
+  "raw_object_paths": [],
+  "record_count": 0,
+  "retry_count": 0
+ },
+ {
+  "_id": "api-20261129T222435Z-6d3897",
+  "run_id": "api-20261129T222435Z-6d3897",
+  "run_type": "api_incremental",
+  "status": "failed",
+  "started_at": {
+   "$date": "2026-11-29T22:24:35.184Z"
+  },
+  "ended_at": {
+   "$date": "2026-11-29T22:24:41.193Z"
+  },
+  "source_endpoint": "http://127.0.0.1:8765/",
+  "parameters": {
+   "products": [
+    "Vehicle loan or lease",
+    "Payday loan, title loan, personal loan, or advance loan",
+    "Payday loan, title loan, or personal loan"
+   ],
+   "page_size": 500,
+   "sort": "created_date_desc",
+   "overlap_days": 30,
+   "max_window_days": 45,
+   "date_field": "date_received"
+  },
+  "window": {
+   "start": "2026-10-30",
+   "end": "2026-11-29"
+  },
+  "high_water_mark_before": "2026-11-29",
+  "raw_prefix": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222435Z-6d3897",
+  "ingest_date": "2026-11-29",
+  "manual_window": false,
+  "error": "CollectorError('giving up after 2 retries (HTTP 503)')",
+  "high_water_mark_after": "2026-11-29",
+  "pages": 0,
+  "pagination_state": [],
+  "raw_object_paths": [],
+  "record_count": 0,
+  "retry_count": 2
+ }
+]

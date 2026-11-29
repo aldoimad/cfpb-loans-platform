@@ -1,0 +1,1025 @@
+{
+  "run_id": "spark-20261129T221148Z-full",
+  "mode": "full",
+  "option": 6,
+  "run_date": "2026-11-29",
+  "started_at": "2026-11-29T22:11:48.777124+00:00",
+  "inputs": {
+    "full_load": {
+      "raw_object": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+      "run_id": "full-20261129T220201Z-69b3b1"
+    },
+    "api_runs": [],
+    "api_pages": 0
+  },
+  "reconciliation": {
+    "equation": "raw_rows = out_of_scope + excluded + rejected + duplicates_removed + curated",
+    "existing_curated": 0,
+    "raw_rows": 19529608,
+    "raw_rows_by_source": {
+      "full_load": {
+        "excluded": 26833,
+        "in_scope": 192869,
+        "out_of_scope": 19309906
+      }
+    },
+    "out_of_scope": 19309906,
+    "excluded_by_reason": {
+      "excluded_payday": 19133,
+      "excluded_title_loan": 6031,
+      "excluded_pawn_or_advance": 1635,
+      "excluded_missing_sub_product": 34
+    },
+    "excluded_total": 26833,
+    "scope_exit_removed": 0,
+    "in_scope_candidates": 192869,
+    "rejected": 0,
+    "rejected_by_reason": {},
+    "duplicates_removed": 0,
+    "duplicate_ids_before_dedup": 0,
+    "duplicate_ids_with_conflicting_values": 0,
+    "duplicate_id_groups_by_source": {},
+    "curated": 192869,
+    "lhs": 19529608,
+    "rhs": 19529608,
+    "difference": 0
+  },
+  "uniqueness": {
+    "duplicate_ids_before": 0,
+    "duplicate_ids_after": 0,
+    "rows_removed": 0
+  },
+  "completeness": {
+    "date_received": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "date_sent_to_company": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "product": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "sub_product": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": true
+    },
+    "issue": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "sub_issue": {
+      "present": 115126,
+      "null": 77743,
+      "completeness": 0.596913,
+      "optional": true,
+      "not_applicable_by_design": 57259,
+      "missing_where_defined": 20484,
+      "completeness_where_applicable": 0.848949
+    },
+    "company": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "company_response": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "company_public_response": {
+      "present": 58609,
+      "null": 134260,
+      "completeness": 0.30388,
+      "optional": true
+    },
+    "timely": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "state": {
+      "present": 191042,
+      "null": 1827,
+      "completeness": 0.990527,
+      "optional": false
+    },
+    "zip_code": {
+      "present": 192801,
+      "null": 68,
+      "completeness": 0.999647,
+      "optional": true
+    },
+    "submitted_via": {
+      "present": 192869,
+      "null": 0,
+      "completeness": 1.0,
+      "optional": false
+    },
+    "tags": {
+      "present": 32854,
+      "null": 160015,
+      "completeness": 0.170344,
+      "optional": true
+    }
+  },
+  "validity": {
+    "state_invalid_or_missing": {
+      "count": 1845,
+      "missing": 1827,
+      "invalid_examples": [
+        "UNITED STATES MINOR OUTLYING ISLANDS"
+      ]
+    },
+    "zip_missing": 68,
+    "zip_invalid_format": 3687,
+    "timely_invalid_or_missing": {
+      "count": 0,
+      "values": {}
+    },
+    "interval": {
+      "valid": 192731,
+      "negative": 138,
+      "missing_date_sent": 0,
+      "invalid_date_sent": 0,
+      "negative_examples": [
+        {
+          "complaint_id": "620540",
+          "date_received": "2013-12-04",
+          "date_sent_to_company": "2013-12-03",
+          "days_to_referral": "-1"
+        },
+        {
+          "complaint_id": "653743",
+          "date_received": "2014-01-03",
+          "date_sent_to_company": "2014-01-02",
+          "days_to_referral": "-1"
+        },
+        {
+          "complaint_id": "663062",
+          "date_received": "2014-01-10",
+          "date_sent_to_company": "2014-01-09",
+          "days_to_referral": "-1"
+        },
+        {
+          "complaint_id": "663861",
+          "date_received": "2014-01-11",
+          "date_sent_to_company": "2014-01-10",
+          "days_to_referral": "-1"
+        },
+        {
+          "complaint_id": "664310",
+          "date_received": "2014-01-11",
+          "date_sent_to_company": "2014-01-10",
+          "days_to_referral": "-1"
+        }
+      ]
+    },
+    "total": 192869
+  },
+  "consistency": {
+    "product_issue_combinations": [
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Installment loan",
+        "issue": "Managing the loan or lease",
+        "count": 4066
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Installment loan",
+        "issue": "Problems when you are unable to pay",
+        "count": 2510
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Installment loan",
+        "issue": "Taking out the loan or lease",
+        "count": 1503
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Installment loan",
+        "issue": "Shopping for a loan or lease",
+        "count": 591
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Installment loan",
+        "issue": "Shopping for a line of credit",
+        "count": 1
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Managing the line of credit",
+        "count": 806
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Account terms and changes",
+        "count": 484
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Shopping for a line of credit",
+        "count": 301
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problems when you are unable to pay",
+        "count": 233
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle lease",
+        "issue": "Managing the loan or lease",
+        "count": 1660
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle lease",
+        "issue": "Taking out the loan or lease",
+        "count": 445
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle lease",
+        "issue": "Problems when you are unable to pay",
+        "count": 371
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle lease",
+        "issue": "Shopping for a loan or lease",
+        "count": 178
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle loan",
+        "issue": "Managing the loan or lease",
+        "count": 9531
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle loan",
+        "issue": "Problems when you are unable to pay",
+        "count": 4559
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle loan",
+        "issue": "Taking out the loan or lease",
+        "count": 2420
+      },
+      {
+        "taxonomy_era": "2012-2017 taxonomy",
+        "product": "Consumer Loan",
+        "loan_type": "Vehicle loan",
+        "issue": "Shopping for a loan or lease",
+        "count": 1259
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Problems at the end of the loan or lease",
+        "count": 4850
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Managing the loan or lease",
+        "count": 4140
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Repossession",
+        "count": 1869
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Incorrect information on your report",
+        "count": 1436
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Getting a loan or lease",
+        "count": 1419
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Struggling to pay your loan",
+        "count": 1013
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Problem with a company's investigation into an existing problem",
+        "count": 312
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Problem with a credit reporting company's investigation into an existing problem",
+        "count": 256
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Improper use of your report",
+        "count": 165
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Credit monitoring or identity theft protection services",
+        "count": 69
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Unable to get your credit report or credit score",
+        "count": 15
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Problem with fraud alerts or security freezes",
+        "count": 8
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle lease",
+        "issue": "Problem with credit report or credit score",
+        "count": 2
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Managing the loan or lease",
+        "count": 29835
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Repossession",
+        "count": 14128
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Problems at the end of the loan or lease",
+        "count": 13160
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Getting a loan or lease",
+        "count": 13019
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Struggling to pay your loan",
+        "count": 10335
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Incorrect information on your report",
+        "count": 7927
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Problem with a credit reporting company's investigation into an existing problem",
+        "count": 1563
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Problem with a company's investigation into an existing problem",
+        "count": 1437
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Improper use of your report",
+        "count": 1430
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Credit monitoring or identity theft protection services",
+        "count": 307
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Unable to get your credit report or credit score",
+        "count": 149
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Problem with fraud alerts or security freezes",
+        "count": 53
+      },
+      {
+        "taxonomy_era": "2017+ taxonomy",
+        "product": "Vehicle loan or lease",
+        "loan_type": "Vehicle loan",
+        "issue": "Problem with credit report or credit score",
+        "count": 7
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Charged fees or interest you didn't expect",
+        "count": 3255
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem when making payments",
+        "count": 2635
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Getting the loan",
+        "count": 2320
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Struggling to pay your loan",
+        "count": 1746
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with the payoff process at the end of the loan",
+        "count": 1327
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Incorrect information on your report",
+        "count": 930
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with additional add-on products or services",
+        "count": 694
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with a credit reporting company's investigation into an existing problem",
+        "count": 231
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Improper use of your report",
+        "count": 212
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Credit monitoring or identity theft protection services",
+        "count": 42
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Unable to get your credit report or credit score",
+        "count": 14
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with fraud alerts or security freezes",
+        "count": 10
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Getting a line of credit",
+        "count": 1875
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Charged fees or interest you didn't expect",
+        "count": 1492
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem when making payments",
+        "count": 1323
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with the payoff process at the end of the loan",
+        "count": 634
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Struggling to pay your loan",
+        "count": 516
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Incorrect information on your report",
+        "count": 468
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with additional add-on products or services",
+        "count": 392
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Credit limit changed",
+        "count": 195
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with cash advance",
+        "count": 170
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Improper use of your report",
+        "count": 125
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with a credit reporting company's investigation into an existing problem",
+        "count": 107
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Credit monitoring or identity theft protection services",
+        "count": 40
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with fraud alerts or security freezes",
+        "count": 18
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Unable to get your credit report or credit score",
+        "count": 11
+      },
+      {
+        "taxonomy_era": "2017-2023 taxonomy",
+        "product": "Payday loan, title loan, or personal loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with credit report or credit score",
+        "count": 1
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Charged fees or interest you didn't expect",
+        "count": 5798
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem when making payments",
+        "count": 5690
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Getting the loan",
+        "count": 3942
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with additional add-on products or services",
+        "count": 2306
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Struggling to pay your loan",
+        "count": 2250
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Incorrect information on your report",
+        "count": 1939
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with the payoff process at the end of the loan",
+        "count": 1859
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with a company's investigation into an existing problem",
+        "count": 720
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Improper use of your report",
+        "count": 293
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Credit monitoring or identity theft protection services",
+        "count": 99
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Problem with fraud alerts or security freezes",
+        "count": 36
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Installment loan",
+        "issue": "Unable to get your credit report or credit score",
+        "count": 32
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Charged fees or interest you didn't expect",
+        "count": 1631
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Getting a line of credit",
+        "count": 1327
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with additional add-on products or services",
+        "count": 1048
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem when making payments",
+        "count": 746
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Struggling to pay your loan",
+        "count": 714
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Incorrect information on your report",
+        "count": 587
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with the payoff process at the end of the loan",
+        "count": 527
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with a company's investigation into an existing problem",
+        "count": 208
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with cash advance",
+        "count": 160
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Improper use of your report",
+        "count": 154
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Credit limit changed",
+        "count": 106
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Credit monitoring or identity theft protection services",
+        "count": 52
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Problem with fraud alerts or security freezes",
+        "count": 21
+      },
+      {
+        "taxonomy_era": "2023+ taxonomy",
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "loan_type": "Personal line of credit",
+        "issue": "Unable to get your credit report or credit score",
+        "count": 19
+      }
+    ],
+    "distinct_product_subproduct_issue_subissue": 265,
+    "unmapped_issues": {},
+    "issues_by_taxonomy_era": [
+      {
+        "loan_group": "Vehicle loan",
+        "taxonomy_era": "2017+ taxonomy",
+        "distinct_issues": 13,
+        "records": 108904
+      },
+      {
+        "loan_group": "Personal loan",
+        "taxonomy_era": "2023+ taxonomy",
+        "distinct_issues": 15,
+        "records": 32264
+      },
+      {
+        "loan_group": "Personal loan",
+        "taxonomy_era": "2012-2017 taxonomy",
+        "distinct_issues": 7,
+        "records": 10495
+      },
+      {
+        "loan_group": "Vehicle loan",
+        "taxonomy_era": "2012-2017 taxonomy",
+        "distinct_issues": 4,
+        "records": 20423
+      },
+      {
+        "loan_group": "Personal loan",
+        "taxonomy_era": "2017-2023 taxonomy",
+        "distinct_issues": 16,
+        "records": 20783
+      }
+    ]
+  },
+  "freshness": {
+    "latest_date_received": "2026-11-27",
+    "run_date": "2026-11-29",
+    "latest_full_load": {
+      "raw_object": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+      "run_id": "full-20261129T220201Z-69b3b1"
+    },
+    "api_runs_included": []
+  },
+  "curated_by_loan_group": {
+    "Personal loan": 63542,
+    "Vehicle loan": 129327
+  },
+  "curated_by_loan_type": {
+    "Installment loan": 47051,
+    "Personal line of credit": 16491,
+    "Vehicle lease": 18208,
+    "Vehicle loan": 111119
+  },
+  "rejected_examples": [],
+  "quality_gate": {
+    "checks": {
+      "curated_complaint_id_unique": {
+        "value": 0,
+        "rule": "duplicate curated complaint_id count == 0",
+        "severity": "fail",
+        "result": "pass"
+      },
+      "curated_complaint_id_present": {
+        "value": 0,
+        "rule": "null curated complaint_id count == 0",
+        "severity": "fail",
+        "result": "pass"
+      },
+      "curated_date_received_valid": {
+        "value": 0,
+        "rule": "null or out-of-range date_received in curated == 0",
+        "severity": "fail",
+        "result": "pass"
+      },
+      "reconciliation_balanced": {
+        "value": 0,
+        "rule": "input = out_of_scope + excluded + rejected + duplicates_removed + curated",
+        "severity": "fail",
+        "result": "pass"
+      },
+      "loan_group_assigned": {
+        "value": 0,
+        "rule": "curated rows without loan_group == 0",
+        "severity": "fail",
+        "result": "pass"
+      },
+      "rejected_share_max": {
+        "value": 0.0,
+        "rule": "rejected / in-scope rows <= 1%",
+        "severity": "fail",
+        "result": "pass"
+      },
+      "issue_completeness_min": {
+        "value": 1.0,
+        "rule": "share of curated rows with issue",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "company_response_completeness_min": {
+        "value": 1.0,
+        "rule": "share of curated rows with company_response",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "timely_valid_share_min": {
+        "value": 1.0,
+        "rule": "share of rows with timely in {Yes, No}",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "state_valid_share_min": {
+        "value": 0.990434,
+        "rule": "share of rows with a valid US state/territory code",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "zip_present_share_min": {
+        "value": 0.999647,
+        "rule": "share of rows with a ZIP code (optional field)",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "negative_interval_share_max": {
+        "value": 0.000716,
+        "rule": "share of rows where date_sent_to_company < date_received",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "unmapped_issue_share_max": {
+        "value": 0.0,
+        "rule": "share of curated rows whose issue has no issue_family mapping",
+        "severity": "warn",
+        "result": "pass"
+      },
+      "freshness_max_lag_days": {
+        "value": 2,
+        "rule": "run date - latest date_received <= 7 days",
+        "severity": "warn",
+        "result": "pass"
+      }
+    },
+    "overall_status": "pass"
+  },
+  "status": "pass",
+  "aggregates": {
+    "agg_monthly": 708,
+    "agg_issue": 1535,
+    "agg_response": 412,
+    "agg_state": 1672,
+    "agg_channel": 146,
+    "agg_company": 3038
+  },
+  "curated_location": "/home/claude/cfpb-loans-platform/lake/curated/complaints/option=6",
+  "ended_at": "2026-11-29T22:13:24.155839+00:00"
+}

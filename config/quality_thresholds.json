@@ -1,0 +1,19 @@
+{
+  "_comment": "Thresholds are fixed before results are interpreted. severity=fail stops the run (exit code 2, no load to MongoDB, high-water mark not advanced); severity=warn is recorded in the quality report and shown on the dashboard.",
+  "checks": {
+    "curated_complaint_id_unique":        {"severity": "fail", "rule": "duplicate curated complaint_id count == 0"},
+    "curated_complaint_id_present":       {"severity": "fail", "rule": "null curated complaint_id count == 0"},
+    "curated_date_received_valid":        {"severity": "fail", "rule": "null or out-of-range date_received in curated == 0"},
+    "reconciliation_balanced":            {"severity": "fail", "rule": "input = out_of_scope + excluded + rejected + duplicates_removed + curated"},
+    "loan_group_assigned":                {"severity": "fail", "rule": "curated rows without loan_group == 0"},
+    "rejected_share_max":                 {"severity": "fail", "max": 0.01, "rule": "rejected / in-scope rows <= 1%"},
+    "issue_completeness_min":             {"severity": "warn", "min": 0.99, "rule": "share of curated rows with issue"},
+    "company_response_completeness_min":  {"severity": "warn", "min": 0.98, "rule": "share of curated rows with company_response"},
+    "timely_valid_share_min":             {"severity": "warn", "min": 0.98, "rule": "share of rows with timely in {Yes, No}"},
+    "state_valid_share_min":              {"severity": "warn", "min": 0.95, "rule": "share of rows with a valid US state/territory code"},
+    "zip_present_share_min":              {"severity": "warn", "min": 0.90, "rule": "share of rows with a ZIP code (optional field)"},
+    "negative_interval_share_max":        {"severity": "warn", "max": 0.005, "rule": "share of rows where date_sent_to_company < date_received"},
+    "unmapped_issue_share_max":           {"severity": "warn", "max": 0.001, "rule": "share of curated rows whose issue has no issue_family mapping"},
+    "freshness_max_lag_days":             {"severity": "warn", "max": 7, "rule": "run date - latest date_received <= 7 days"}
+  }
+}

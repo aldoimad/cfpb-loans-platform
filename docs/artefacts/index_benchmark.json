@@ -1,0 +1,129 @@
+{
+  "collection": "complaints",
+  "documents": 192869,
+  "measured_at": "2026-11-29T22:17:57.537994+00:00",
+  "server_version": "8.0.23",
+  "note": "Before = only the default _id index. Q5 filters on complaint_id (not _id) so it needs ux_complaint_id.",
+  "results": {
+    "Q1 vehicle monthly trend 2024": {
+      "before": {
+        "docs_examined": 192869,
+        "keys_examined": 0,
+        "plan": [
+          "COLLSCAN"
+        ],
+        "median_ms": 125.21,
+        "min_ms": 113.91,
+        "reps": 7,
+        "result_rows": 12
+      },
+      "after": {
+        "docs_examined": 13360,
+        "keys_examined": 13360,
+        "plan": [
+          "IXSCAN(ix_group_date)"
+        ],
+        "median_ms": 41.98,
+        "min_ms": 38.07,
+        "reps": 7,
+        "result_rows": 12
+      }
+    },
+    "Q2 personal-loan issue mix, last 12 months": {
+      "before": {
+        "docs_examined": 192869,
+        "keys_examined": 0,
+        "plan": [
+          "COLLSCAN"
+        ],
+        "median_ms": 136.62,
+        "min_ms": 130.24,
+        "reps": 7,
+        "result_rows": 15
+      },
+      "after": {
+        "docs_examined": 15218,
+        "keys_examined": 15218,
+        "plan": [
+          "IXSCAN(ix_group_date)"
+        ],
+        "median_ms": 68.68,
+        "min_ms": 55.46,
+        "reps": 7,
+        "result_rows": 15
+      }
+    },
+    "Q3 state filter (TX) response mix 2023+": {
+      "before": {
+        "docs_examined": 192869,
+        "keys_examined": 0,
+        "plan": [
+          "COLLSCAN"
+        ],
+        "median_ms": 152.55,
+        "min_ms": 141.19,
+        "reps": 7,
+        "result_rows": 10
+      },
+      "after": {
+        "docs_examined": 11158,
+        "keys_examined": 11158,
+        "plan": [
+          "IXSCAN(ix_state_date)"
+        ],
+        "median_ms": 56.6,
+        "min_ms": 54.47,
+        "reps": 7,
+        "result_rows": 10
+      }
+    },
+    "Q4 one company, both groups": {
+      "before": {
+        "docs_examined": 192869,
+        "keys_examined": 0,
+        "plan": [
+          "COLLSCAN"
+        ],
+        "median_ms": 187.55,
+        "min_ms": 125.51,
+        "reps": 7,
+        "result_rows": 2
+      },
+      "after": {
+        "docs_examined": 0,
+        "keys_examined": 10256,
+        "plan": [
+          "IXSCAN(ix_company_group)"
+        ],
+        "median_ms": 24.44,
+        "min_ms": 21.92,
+        "reps": 7,
+        "result_rows": 2
+      }
+    },
+    "Q5 point lookup by Complaint ID": {
+      "before": {
+        "docs_examined": 192869,
+        "keys_examined": 0,
+        "plan": [
+          "COLLSCAN"
+        ],
+        "median_ms": 78.2,
+        "min_ms": 72.2,
+        "reps": 7,
+        "result_rows": 1
+      },
+      "after": {
+        "docs_examined": 1,
+        "keys_examined": 1,
+        "plan": [
+          "IXSCAN(ux_complaint_id)"
+        ],
+        "median_ms": 0.53,
+        "min_ms": 0.4,
+        "reps": 7,
+        "result_rows": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+group_total,loan_group,issue_family,complaints,share_pct
+51341,Personal loan,Unexpected fees or interest,11705,22.79854307473559
+51341,Personal loan,Managing the loan and payments,10675,20.792349194600806
+51341,Personal loan,Obtaining the loan,9160,17.841491205858865
+51341,Personal loan,Credit reporting,6255,12.183245359459303
+51341,Personal loan,Payment difficulty and repossession,4986,9.711536588691299
+51341,Personal loan,Add-on products,4365,8.501976977464405
+51341,Personal loan,End of loan and payoff,4195,8.170857599189732
+105213,Vehicle loan,Managing the loan and payments,32566,30.952448841873153
+105213,Vehicle loan,Payment difficulty and repossession,26590,25.272542366437605
+105213,Vehicle loan,End of loan and payoff,17343,16.483704485187193
+105213,Vehicle loan,Credit reporting,14706,13.977360212141084
+105213,Vehicle loan,Obtaining the loan,14008,13.313944094360963

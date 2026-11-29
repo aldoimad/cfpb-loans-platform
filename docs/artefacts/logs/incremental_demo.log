@@ -1,0 +1,118 @@
+== 0. state before incremental runs
+SERVING: 192869 {'Personal loan': (63542, 95.776), 'Vehicle loan': (129327, 97.935)} HWM: 2026-11-29
+mock CFPB API on http://127.0.0.1:8765/ serving 16871 records
+== 1. scheduled collector run (mock API injects 2 x HTTP 503 first)
+2026-11-30 00:20:11,523 INFO ingestion.api_collector: run api-20261129T222005Z-bb6ecf success: 2948 records in 46 pages, window 2026-10-30..2026-11-29
+{
+  "run_id": "api-20261129T222005Z-bb6ecf",
+  "status": "success",
+  "window": {
+    "start": "2026-10-30",
+    "end": "2026-11-29"
+  },
+  "pages": 46,
+  "record_count": 2948,
+  "retry_count": 2,
+  "high_water_mark_before": "2026-11-29",
+  "high_water_mark_after": "2026-11-29",
+  "raw_prefix": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222005Z-bb6ecf"
+}
+RUN_A=api-20261129T222005Z-bb6ecf
+== 2. Spark incremental merge of run A
+{
+  "run_id": "spark-20261129T222018Z-incremental",
+  "status": "pass",
+  "reconciliation": {
+    "equation": "existing_curated + api_rows = out_of_scope + excluded + scope_exit_removed + rejected + duplicates_removed + curated",
+    "existing_curated": 192869,
+    "raw_rows": 2948,
+    "raw_rows_by_source": {
+      "api": {
+        "in_scope": 2683,
+        "excluded": 265
+      }
+    },
+    "out_of_scope": 0,
+    "excluded_by_reason": {
+      "excluded_pawn_or_advance": 41,
+      "excluded_payday": 178,
+      "excluded_title_loan": 46
+    },
+    "excluded_total": 265,
+    "scope_exit_removed": 0,
+    "in_scope_candidates": 195552,
+    "rejected": 0,
+    "rejected_by_reason": {},
+    "duplicates_removed": 2683,
+    "duplicate_ids_before_dedup": 2683,
+    "duplicate_ids_with_conflicting_values": 0,
+    "duplicate_id_groups_by_source": {
+      "api,full_load": 2683
+    },
+    "curated": 192869,
+    "lhs": 195817,
+    "rhs": 195817,
+    "difference": 0
+  },
+  "by_group": {
+    "Personal loan": 63542,
+    "Vehicle loan": 129327
+  }
+}
+  "complaints": {
+    "input": 192869,
+    "inserted": 0,
+    "replaced": 2683,
+    "unchanged": 190186,
+    "deleted": 0,
+    "collection_count": 192869
+  },
+SERVING: 192869 {'Personal loan': (63542, 95.776), 'Vehicle loan': (129327, 97.935)} HWM: 2026-11-29
+== 3. REPLAY of run A (same raw responses, no HTTP)
+  "status": "pass",
+    "equation": "existing_curated + api_rows = out_of_scope + excluded + scope_exit_removed + rejected + duplicates_removed + curated",
+    "existing_curated": 192869,
+    "raw_rows": 2948,
+    "duplicates_removed": 2683,
+    "curated": 192869,
+    "difference": 0
+  "complaints": {
+    "input": 192869,
+    "inserted": 0,
+    "replaced": 0,
+    "unchanged": 192869,
+    "deleted": 0,
+    "collection_count": 192869
+  },
+SERVING: 192869 {'Personal loan': (63542, 95.776), 'Vehicle loan': (129327, 97.935)} HWM: 2026-11-29
+== 4. second scheduled run (overlapping window re-collected)
+2026-11-30 00:22:52,420 INFO ingestion.api_collector: run api-20261129T222252Z-72c8d9 success: 2948 records in 46 pages, window 2026-10-30..2026-11-29
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                2026-11-30 00:23:56,021 INFO processing.spark_curate: curation spark-20261129T222257Z-incremental finished: 192869 curated, status pass
+    "inserted": 0,
+    "replaced": 2683,
+    "unchanged": 190186,
+    "collection_count": 192869
+SERVING: 192869 {'Personal loan': (63542, 95.776), 'Vehicle loan': (129327, 97.935)} HWM: 2026-11-29
+== 5. failure case: API always returns 503, API_MAX_RETRIES=2
+2026-11-30 00:24:19,316 ERROR ingestion.api_collector: run api-20261129T222413Z-3e6a6c failed: giving up after 2 retries (HTTP 503)
+{
+  "run_id": "api-20261129T222413Z-3e6a6c",
+  "status": "failed",
+  "window": {
+    "start": "2026-10-30",
+    "end": "2026-11-29"
+  },
+  "pages": 0,
+  "record_count": 0,
+  "retry_count": 0,
+  "high_water_mark_before": "2026-11-29",
+  "high_water_mark_after": "2026-11-29",
+  "raw_prefix": "raw/cfpb/api/ingest_date=2026-11-29/run_id=api-20261129T222413Z-3e6a6c"
+}
+SERVING: 192869 {'Personal loan': (63542, 95.776), 'Vehicle loan': (129327, 97.935)} HWM: 2026-11-29
+== 5b. failure case re-run after retry-count fix
+2026-11-30 00:24:41,192 ERROR ingestion.api_collector: run api-20261129T222435Z-6d3897 failed: giving up after 2 retries (HTTP 503)
+  "status": "failed",
+  "retry_count": 2,
+  "high_water_mark_before": "2026-11-29",
+  "high_water_mark_after": "2026-11-29",

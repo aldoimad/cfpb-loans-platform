@@ -1,0 +1,6 @@
+query                                         docs before docs after keys after ms before ms after  plan after
+Q1 vehicle monthly trend 2024                      192869      13360      13360    125.21    41.98  IXSCAN(ix_group_date)
+Q2 personal-loan issue mix, last 12 months         192869      15218      15218    136.62    68.68  IXSCAN(ix_group_date)
+Q3 state filter (TX) response mix 2023+            192869      11158      11158    152.55     56.6  IXSCAN(ix_state_date)
+Q4 one company, both groups                        192869          0      10256    187.55    24.44  IXSCAN(ix_company_group)
+Q5 point lookup by Complaint ID                    192869          1          1      78.2     0.53  IXSCAN(ux_complaint_id)

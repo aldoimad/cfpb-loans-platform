@@ -1,0 +1,13 @@
+.env
+lake/
+__pycache__/
+*.pyc
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+*.part
+# never commit the source dataset
+complaints*.csv
+complaints*.zip
+!tests/fixtures/*.csv

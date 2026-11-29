@@ -1,0 +1,25 @@
+complaints,loan_group,sub_issue,issue
+16304,Vehicle loan,Billing problem,Managing the loan or lease
+5382,Vehicle loan,Problem with fees charged,Managing the loan or lease
+5368,Vehicle loan,Problem with additional products or services purchased with the loan,Managing the loan or lease
+3496,Vehicle loan,Problem with the interest rate,Managing the loan or lease
+2016,Vehicle loan,Loan sold or transferred to another company,Managing the loan or lease
+11705,Personal loan,(no sub-issue defined),Charged fees or interest you didn't expect
+3855,Vehicle loan,Loan balance remaining after the vehicle is repossessed and sold,Repossession
+2247,Vehicle loan,Account reinstatement or redemption after repossession,Repossession
+2010,Vehicle loan,Deficiency balance after repossession,Repossession
+1771,Vehicle loan,Notice to repossess,Repossession
+1740,Vehicle loan,Lender trying to repossess or disable the vehicle,Repossession
+1712,Vehicle loan,Voluntary repossession,Repossession
+1166,Vehicle loan,Damage caused or loss of personal items in vehicle during the actual repossession,Repossession
+788,Vehicle loan,Company explaining amount owed,Repossession
+708,Vehicle loan,Company communicating payment assistance or payment extension options,Repossession
+7738,Vehicle loan,Unable to receive car title or other problem after the loan is paid off,Problems at the end of the loan or lease
+4045,Vehicle loan,Problem with paying off the loan,Problems at the end of the loan or lease
+1517,Vehicle loan,Problem while selling or giving up the vehicle,Problems at the end of the loan or lease
+1382,Vehicle loan,Problem related to refinancing,Problems at the end of the loan or lease
+1063,Vehicle loan,"Excess mileage, damage, or wear fees, or other problem after the lease is finished",Problems at the end of the loan or lease
+904,Vehicle loan,Termination fees or other problem when ending the lease early,Problems at the end of the loan or lease
+524,Vehicle loan,Problem when attempting to purchase vehicle at the end of the lease,Problems at the end of the loan or lease
+170,Vehicle loan,Problem extending the lease,Problems at the end of the loan or lease
+10072,Personal loan,(no sub-issue defined),Problem when making payments

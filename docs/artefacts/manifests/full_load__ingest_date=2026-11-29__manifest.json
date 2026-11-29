@@ -1,0 +1,44 @@
+{
+  "run_id": "full-20261129T220201Z-69b3b1",
+  "source_url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+  "acquisition": "registered_local_copy_of_official_zip",
+  "local_source_path": "/home/claude/data_in/complaints_csv.zip",
+  "ingest_timestamp_utc": "2026-11-29T22:03:27.985997+00:00",
+  "ingest_date": "2026-11-29",
+  "download_attempts": 1,
+  "archive": {
+    "key": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv.zip",
+    "size_bytes": 373216604,
+    "sha256": "94e84d47a1b9e2efbf9dd65fe4e34ccaaadae334336e92babae3e1d1ee989529",
+    "write_status": "written",
+    "members": [
+      "complaints.csv"
+    ]
+  },
+  "extracted": {
+    "key": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+    "size_bytes": 5927123939,
+    "sha256": "758c675711a599af6dcf4a6ef5ccf1b1f37fd82f3d906b855f2352c856a94b81",
+    "write_status": "written"
+  },
+  "record_count": 19529608,
+  "header": [
+    "Date received",
+    "Product",
+    "Sub-product",
+    "Issue",
+    "Sub-issue",
+    "Company public response",
+    "Company",
+    "State",
+    "ZIP code",
+    "Tags",
+    "Submitted via",
+    "Date sent to company",
+    "Company response to consumer",
+    "Timely response?",
+    "Complaint ID"
+  ],
+  "min_date_received": "2011-12-01",
+  "max_date_received": "2026-11-29"
+}

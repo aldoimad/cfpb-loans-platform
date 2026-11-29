@@ -1,0 +1,3 @@
+valid,negative,missing,mean_days,loan_group,median_days,p90_days,p99_days,same_day_pct
+51341,0,0,3.072632009505074,Personal loan,0.0,6.0,52.0,81.24111334021542
+105213,0,0,1.9693954169161605,Vehicle loan,0.0,1.0,46.0,86.35434784674898

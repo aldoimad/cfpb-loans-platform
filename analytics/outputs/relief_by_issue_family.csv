@@ -1,0 +1,13 @@
+complaints,monetary,non_monetary,loan_group,issue_family,relief_pct
+11705,784,327,Personal loan,Unexpected fees or interest,9.491670226398975
+10675,631,471,Personal loan,Managing the loan and payments,10.323185011709601
+9160,163,380,Personal loan,Obtaining the loan,5.927947598253275
+6255,61,510,Personal loan,Credit reporting,9.128697042366108
+4986,85,221,Personal loan,Payment difficulty and repossession,6.137184115523466
+4365,215,146,Personal loan,Add-on products,8.27033218785796
+4195,308,200,Personal loan,End of loan and payoff,12.109654350417163
+32566,1328,1665,Vehicle loan,Managing the loan and payments,9.190566848860774
+26590,393,1464,Vehicle loan,Payment difficulty and repossession,6.983828506957503
+17343,912,1606,Vehicle loan,End of loan and payoff,14.518826039324223
+14706,145,1387,Vehicle loan,Credit reporting,10.41751665986672
+14008,129,670,Vehicle loan,Obtaining the loan,5.703883495145631

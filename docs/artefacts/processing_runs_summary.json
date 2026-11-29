@@ -1,0 +1,287 @@
+[
+ {
+  "_id": "spark-20261129T221148Z-full",
+  "mode": "full",
+  "started_at": "2026-11-29T22:11:48.777124+00:00",
+  "inputs": {
+   "full_load": {
+    "raw_object": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+    "run_id": "full-20261129T220201Z-69b3b1"
+   },
+   "api_runs": [],
+   "api_pages": 0
+  },
+  "reconciliation": {
+   "equation": "raw_rows = out_of_scope + excluded + rejected + duplicates_removed + curated",
+   "existing_curated": 0,
+   "raw_rows": 19529608,
+   "raw_rows_by_source": {
+    "full_load": {
+     "excluded": 26833,
+     "in_scope": 192869,
+     "out_of_scope": 19309906
+    }
+   },
+   "out_of_scope": 19309906,
+   "excluded_by_reason": {
+    "excluded_payday": 19133,
+    "excluded_title_loan": 6031,
+    "excluded_pawn_or_advance": 1635,
+    "excluded_missing_sub_product": 34
+   },
+   "excluded_total": 26833,
+   "scope_exit_removed": 0,
+   "in_scope_candidates": 192869,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "duplicates_removed": 0,
+   "duplicate_ids_before_dedup": 0,
+   "duplicate_ids_with_conflicting_values": 0,
+   "duplicate_id_groups_by_source": {},
+   "curated": 192869,
+   "lhs": 19529608,
+   "rhs": 19529608,
+   "difference": 0
+  },
+  "status": "pass",
+  "ended_at": "2026-11-29T22:13:24.155839+00:00"
+ },
+ {
+  "_id": "spark-20261129T221603Z-full",
+  "mode": "full",
+  "started_at": "2026-11-29T22:16:03.611700+00:00",
+  "inputs": {
+   "full_load": {
+    "raw_object": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+    "run_id": "full-20261129T220201Z-69b3b1"
+   },
+   "api_runs": [],
+   "api_pages": 0
+  },
+  "reconciliation": {
+   "equation": "raw_rows = out_of_scope + excluded + rejected + duplicates_removed + curated",
+   "existing_curated": 0,
+   "raw_rows": 19529608,
+   "raw_rows_by_source": {
+    "full_load": {
+     "excluded": 26833,
+     "in_scope": 192869,
+     "out_of_scope": 19309906
+    }
+   },
+   "out_of_scope": 19309906,
+   "excluded_by_reason": {
+    "excluded_payday": 19133,
+    "excluded_title_loan": 6031,
+    "excluded_pawn_or_advance": 1635,
+    "excluded_missing_sub_product": 34
+   },
+   "excluded_total": 26833,
+   "scope_exit_removed": 0,
+   "in_scope_candidates": 192869,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "duplicates_removed": 0,
+   "duplicate_ids_before_dedup": 0,
+   "duplicate_ids_with_conflicting_values": 0,
+   "duplicate_id_groups_by_source": {},
+   "curated": 192869,
+   "lhs": 19529608,
+   "rhs": 19529608,
+   "difference": 0
+  },
+  "status": "pass",
+  "ended_at": "2026-11-29T22:17:37.196296+00:00"
+ },
+ {
+  "_id": "spark-20261129T222018Z-incremental",
+  "mode": "incremental",
+  "started_at": "2026-11-29T22:20:18.439884+00:00",
+  "inputs": {
+   "api_runs": [
+    "api-20261129T222005Z-bb6ecf"
+   ],
+   "api_pages": 46
+  },
+  "reconciliation": {
+   "equation": "existing_curated + api_rows = out_of_scope + excluded + scope_exit_removed + rejected + duplicates_removed + curated",
+   "existing_curated": 192869,
+   "raw_rows": 2948,
+   "raw_rows_by_source": {
+    "api": {
+     "in_scope": 2683,
+     "excluded": 265
+    }
+   },
+   "out_of_scope": 0,
+   "excluded_by_reason": {
+    "excluded_pawn_or_advance": 41,
+    "excluded_payday": 178,
+    "excluded_title_loan": 46
+   },
+   "excluded_total": 265,
+   "scope_exit_removed": 0,
+   "in_scope_candidates": 195552,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "duplicates_removed": 2683,
+   "duplicate_ids_before_dedup": 2683,
+   "duplicate_ids_with_conflicting_values": 0,
+   "duplicate_id_groups_by_source": {
+    "api,full_load": 2683
+   },
+   "curated": 192869,
+   "lhs": 195817,
+   "rhs": 195817,
+   "difference": 0
+  },
+  "status": "pass",
+  "ended_at": "2026-11-29T22:21:20.466080+00:00"
+ },
+ {
+  "_id": "spark-20261129T222140Z-incremental",
+  "mode": "incremental",
+  "started_at": "2026-11-29T22:21:40.014744+00:00",
+  "inputs": {
+   "api_runs": [
+    "api-20261129T222005Z-bb6ecf"
+   ],
+   "api_pages": 46
+  },
+  "reconciliation": {
+   "equation": "existing_curated + api_rows = out_of_scope + excluded + scope_exit_removed + rejected + duplicates_removed + curated",
+   "existing_curated": 192869,
+   "raw_rows": 2948,
+   "raw_rows_by_source": {
+    "api": {
+     "in_scope": 2683,
+     "excluded": 265
+    }
+   },
+   "out_of_scope": 0,
+   "excluded_by_reason": {
+    "excluded_pawn_or_advance": 41,
+    "excluded_payday": 178,
+    "excluded_title_loan": 46
+   },
+   "excluded_total": 265,
+   "scope_exit_removed": 0,
+   "in_scope_candidates": 195552,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "duplicates_removed": 2683,
+   "duplicate_ids_before_dedup": 2683,
+   "duplicate_ids_with_conflicting_values": 0,
+   "duplicate_id_groups_by_source": {
+    "api": 2683
+   },
+   "curated": 192869,
+   "lhs": 195817,
+   "rhs": 195817,
+   "difference": 0
+  },
+  "status": "pass",
+  "ended_at": "2026-11-29T22:22:37.406964+00:00"
+ },
+ {
+  "_id": "spark-20261129T222257Z-incremental",
+  "mode": "incremental",
+  "started_at": "2026-11-29T22:22:57.527623+00:00",
+  "inputs": {
+   "api_runs": [
+    "api-20261129T222252Z-72c8d9"
+   ],
+   "api_pages": 46
+  },
+  "reconciliation": {
+   "equation": "existing_curated + api_rows = out_of_scope + excluded + scope_exit_removed + rejected + duplicates_removed + curated",
+   "existing_curated": 192869,
+   "raw_rows": 2948,
+   "raw_rows_by_source": {
+    "api": {
+     "in_scope": 2683,
+     "excluded": 265
+    }
+   },
+   "out_of_scope": 0,
+   "excluded_by_reason": {
+    "excluded_pawn_or_advance": 41,
+    "excluded_payday": 178,
+    "excluded_title_loan": 46
+   },
+   "excluded_total": 265,
+   "scope_exit_removed": 0,
+   "in_scope_candidates": 195552,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "duplicates_removed": 2683,
+   "duplicate_ids_before_dedup": 2683,
+   "duplicate_ids_with_conflicting_values": 0,
+   "duplicate_id_groups_by_source": {
+    "api": 2683
+   },
+   "curated": 192869,
+   "lhs": 195817,
+   "rhs": 195817,
+   "difference": 0
+  },
+  "status": "pass",
+  "ended_at": "2026-11-29T22:23:54.865148+00:00"
+ },
+ {
+  "_id": "spark-20261129T223831Z-full",
+  "mode": "full",
+  "started_at": "2026-11-29T22:38:31.159970+00:00",
+  "inputs": {
+   "full_load": {
+    "raw_object": "raw/cfpb/full_load/ingest_date=2026-11-29/complaints.csv",
+    "run_id": "full-20261129T220201Z-69b3b1"
+   },
+   "api_runs": [
+    "api-20261129T222005Z-bb6ecf",
+    "api-20261129T222252Z-72c8d9"
+   ],
+   "api_pages": 92
+  },
+  "reconciliation": {
+   "equation": "raw_rows = out_of_scope + excluded + rejected + duplicates_removed + curated",
+   "existing_curated": 0,
+   "raw_rows": 19535504,
+   "raw_rows_by_source": {
+    "full_load": {
+     "excluded": 26833,
+     "in_scope": 192869,
+     "out_of_scope": 19309906
+    },
+    "api": {
+     "in_scope": 5366,
+     "excluded": 530
+    }
+   },
+   "out_of_scope": 19309906,
+   "excluded_by_reason": {
+    "excluded_payday": 19489,
+    "excluded_title_loan": 6123,
+    "excluded_pawn_or_advance": 1717,
+    "excluded_missing_sub_product": 34
+   },
+   "excluded_total": 27363,
+   "scope_exit_removed": 0,
+   "in_scope_candidates": 198235,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "duplicates_removed": 5366,
+   "duplicate_ids_before_dedup": 2683,
+   "duplicate_ids_with_conflicting_values": 0,
+   "duplicate_id_groups_by_source": {
+    "api,full_load": 2683
+   },
+   "curated": 192869,
+   "lhs": 19535504,
+   "rhs": 19535504,
+   "difference": 0
+  },
+  "status": "pass",
+  "ended_at": "2026-11-29T22:40:16.915036+00:00"
+ }
+]

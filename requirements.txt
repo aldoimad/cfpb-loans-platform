@@ -1,0 +1,16 @@
+# Pinned versions used to build and test the platform (Python 3.11-3.13, Java 17 or 21)
+pyspark==4.0.1
+pymongo==4.10.1
+minio==7.2.15
+requests==2.34.2
+python-dotenv==1.0.1
+pandas==2.3.3
+pyarrow==26.0.1
+numpy==2.5.3
+streamlit==1.50.0
+plotly==5.24.1
+matplotlib==3.11.2
+# tests
+pytest==8.3.4
+responses==0.25.3
+tabulate==0.10.0

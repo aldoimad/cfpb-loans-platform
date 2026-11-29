@@ -1,0 +1,467 @@
+{
+  "latest_date_received": "2026-11-27",
+  "comparison_period": "2018-01-01 to 2026-11-27",
+  "serving_refresh": "2026-11-29 22:40:30.073000+00:00",
+  "source_curation_run": "spark-20261129T223831Z-full",
+  "total_curated": 192869,
+  "by_group_all_years": {
+    "Personal loan": 63542,
+    "Vehicle loan": 129327
+  },
+  "by_group_comparison_period": {
+    "Personal loan": 51341,
+    "Vehicle loan": 105213
+  },
+  "timely_pct_comparison_period": {
+    "Personal loan": 95.87,
+    "Vehicle loan": 98.24
+  },
+  "yoy": {
+    "Vehicle loan": {
+      "2018": 5880,
+      "2024": 13360,
+      "2025": 20768,
+      "2025_vs_2024_pct": 55.4,
+      "2025_vs_2018_multiple": 3.53
+    },
+    "Personal loan": {
+      "2018": 2571,
+      "2024": 6731,
+      "2025": 9474,
+      "2025_vs_2024_pct": 40.8,
+      "2025_vs_2018_multiple": 3.68
+    }
+  },
+  "ytd_jan_oct": {
+    "Vehicle loan": {
+      "2025_jan_oct": 16578,
+      "2026_jan_oct": 22043,
+      "change_pct": 33.0
+    },
+    "Personal loan": {
+      "2025_jan_oct": 7490,
+      "2026_jan_oct": 13234,
+      "change_pct": 76.7
+    }
+  },
+  "issue_family_share": {
+    "Vehicle loan": {
+      "Managing the loan and payments": 31.0,
+      "Payment difficulty and repossession": 25.3,
+      "End of loan and payoff": 16.5,
+      "Credit reporting": 14.0,
+      "Obtaining the loan": 13.3
+    },
+    "Personal loan": {
+      "Unexpected fees or interest": 22.8,
+      "Managing the loan and payments": 20.8,
+      "Obtaining the loan": 17.8,
+      "Credit reporting": 12.2,
+      "Payment difficulty and repossession": 9.7,
+      "Add-on products": 8.5,
+      "End of loan and payoff": 8.2
+    }
+  },
+  "issue_family_count": {
+    "Vehicle loan": {
+      "Managing the loan and payments": 32566,
+      "Payment difficulty and repossession": 26590,
+      "End of loan and payoff": 17343,
+      "Credit reporting": 14706,
+      "Obtaining the loan": 14008
+    },
+    "Personal loan": {
+      "Unexpected fees or interest": 11705,
+      "Managing the loan and payments": 10675,
+      "Obtaining the loan": 9160,
+      "Credit reporting": 6255,
+      "Payment difficulty and repossession": 4986,
+      "Add-on products": 4365,
+      "End of loan and payoff": 4195
+    }
+  },
+  "top_issues": {
+    "Vehicle loan": [
+      {
+        "issue": "Managing the loan or lease",
+        "complaints": 32566,
+        "share_pct": 31.0
+      },
+      {
+        "issue": "Problems at the end of the loan or lease",
+        "complaints": 17343,
+        "share_pct": 16.5
+      },
+      {
+        "issue": "Repossession",
+        "complaints": 15997,
+        "share_pct": 15.2
+      },
+      {
+        "issue": "Getting a loan or lease",
+        "complaints": 14008,
+        "share_pct": 13.3
+      },
+      {
+        "issue": "Struggling to pay your loan",
+        "complaints": 10593,
+        "share_pct": 10.1
+      }
+    ],
+    "Personal loan": [
+      {
+        "issue": "Charged fees or interest you didn't expect",
+        "complaints": 11705,
+        "share_pct": 22.8
+      },
+      {
+        "issue": "Problem when making payments",
+        "complaints": 10072,
+        "share_pct": 19.6
+      },
+      {
+        "issue": "Getting the loan",
+        "complaints": 6086,
+        "share_pct": 11.9
+      },
+      {
+        "issue": "Struggling to pay your loan",
+        "complaints": 4986,
+        "share_pct": 9.7
+      },
+      {
+        "issue": "Problem with additional add-on products or services",
+        "complaints": 4365,
+        "share_pct": 8.5
+      }
+    ]
+  },
+  "response_share": {
+    "Vehicle loan": {
+      "Closed with explanation": 89.29,
+      "Closed with non-monetary relief": 6.46,
+      "Closed with monetary relief": 2.76,
+      "In progress": 1.03,
+      "Untimely response": 0.46
+    },
+    "Personal loan": {
+      "Closed with explanation": 88.94,
+      "Closed with non-monetary relief": 4.39,
+      "Closed with monetary relief": 4.38,
+      "In progress": 1.31,
+      "Untimely response": 0.97
+    }
+  },
+  "response_count": {
+    "Vehicle loan": {
+      "Closed with explanation": 93946,
+      "Closed with non-monetary relief": 6792,
+      "Closed with monetary relief": 2907,
+      "In progress": 1079,
+      "Untimely response": 489
+    },
+    "Personal loan": {
+      "Closed with explanation": 45665,
+      "Closed with non-monetary relief": 2255,
+      "Closed with monetary relief": 2247,
+      "In progress": 674,
+      "Untimely response": 500
+    }
+  },
+  "relief_rate": {
+    "Vehicle loan": {
+      "closed": 104134,
+      "any_relief": 9699,
+      "relief_pct_of_closed": 9.31,
+      "monetary_pct_of_closed": 2.79
+    },
+    "Personal loan": {
+      "closed": 50667,
+      "any_relief": 4502,
+      "relief_pct_of_closed": 8.89,
+      "monetary_pct_of_closed": 4.43
+    }
+  },
+  "timely_by_year": {
+    "Vehicle loan": {
+      "2012": 97.81,
+      "2013": 98.85,
+      "2014": 98.69,
+      "2015": 98.18,
+      "2016": 93.57,
+      "2017": 95.99,
+      "2018": 96.48,
+      "2019": 97.68,
+      "2020": 98.41,
+      "2021": 98.26,
+      "2022": 97.95,
+      "2023": 98.72,
+      "2024": 98.84,
+      "2025": 98.25,
+      "2026": 98.24
+    },
+    "Personal loan": {
+      "2012": 96.6,
+      "2013": 99.09,
+      "2014": 98.07,
+      "2015": 96.35,
+      "2016": 93.51,
+      "2017": 93.78,
+      "2018": 94.83,
+      "2019": 93.62,
+      "2020": 94.13,
+      "2021": 96.73,
+      "2022": 96.66,
+      "2023": 97.3,
+      "2024": 97.15,
+      "2025": 95.73,
+      "2026": 95.35
+    }
+  },
+  "timely_no_count_cmp": {
+    "Vehicle loan": 1855,
+    "Personal loan": 2122
+  },
+  "relief_by_issue_family": {
+    "Vehicle loan": [
+      {
+        "issue_family": "Managing the loan and payments",
+        "complaints": 32566,
+        "relief_pct": 9.2
+      },
+      {
+        "issue_family": "Payment difficulty and repossession",
+        "complaints": 26590,
+        "relief_pct": 7.0
+      },
+      {
+        "issue_family": "End of loan and payoff",
+        "complaints": 17343,
+        "relief_pct": 14.5
+      },
+      {
+        "issue_family": "Credit reporting",
+        "complaints": 14706,
+        "relief_pct": 10.4
+      },
+      {
+        "issue_family": "Obtaining the loan",
+        "complaints": 14008,
+        "relief_pct": 5.7
+      }
+    ],
+    "Personal loan": [
+      {
+        "issue_family": "Unexpected fees or interest",
+        "complaints": 11705,
+        "relief_pct": 9.5
+      },
+      {
+        "issue_family": "Managing the loan and payments",
+        "complaints": 10675,
+        "relief_pct": 10.3
+      },
+      {
+        "issue_family": "Obtaining the loan",
+        "complaints": 9160,
+        "relief_pct": 5.9
+      },
+      {
+        "issue_family": "Credit reporting",
+        "complaints": 6255,
+        "relief_pct": 9.1
+      },
+      {
+        "issue_family": "Payment difficulty and repossession",
+        "complaints": 4986,
+        "relief_pct": 6.1
+      },
+      {
+        "issue_family": "Add-on products",
+        "complaints": 4365,
+        "relief_pct": 8.3
+      },
+      {
+        "issue_family": "End of loan and payoff",
+        "complaints": 4195,
+        "relief_pct": 12.1
+      }
+    ]
+  },
+  "top10_company_share": {
+    "Vehicle loan": 47.4,
+    "Personal loan": 30.5
+  },
+  "top_companies": {
+    "Vehicle loan": [
+      {
+        "company": "ALLY FINANCIAL INC.",
+        "complaints": 7678,
+        "share_of_group_pct": 7.3
+      },
+      {
+        "company": "SANTANDER HOLDINGS USA, INC.",
+        "complaints": 6041,
+        "share_of_group_pct": 5.7
+      },
+      {
+        "company": "Westlake Services, LLC",
+        "complaints": 5809,
+        "share_of_group_pct": 5.5
+      },
+      {
+        "company": "CREDIT ACCEPTANCE CORPORATION",
+        "complaints": 5657,
+        "share_of_group_pct": 5.4
+      },
+      {
+        "company": "CAPITAL ONE FINANCIAL CORPORATION",
+        "complaints": 5027,
+        "share_of_group_pct": 4.8
+      }
+    ],
+    "Personal loan": [
+      {
+        "company": "Affirm Holdings, Inc",
+        "complaints": 4391,
+        "share_of_group_pct": 8.6
+      },
+      {
+        "company": "OneMain Finance Corporation",
+        "complaints": 2196,
+        "share_of_group_pct": 4.3
+      },
+      {
+        "company": "Paramount GR Holdings, LLC",
+        "complaints": 1550,
+        "share_of_group_pct": 3.0
+      },
+      {
+        "company": "ENOVA INTERNATIONAL, INC.",
+        "complaints": 1515,
+        "share_of_group_pct": 3.0
+      },
+      {
+        "company": "SYNCHRONY FINANCIAL",
+        "complaints": 1198,
+        "share_of_group_pct": 2.3
+      }
+    ]
+  },
+  "state_missing": {
+    "Vehicle loan": 980,
+    "Personal loan": 484
+  },
+  "top_states": {
+    "Vehicle loan": [
+      {
+        "state": "FL",
+        "share_pct": 11.1
+      },
+      {
+        "state": "CA",
+        "share_pct": 10.7
+      },
+      {
+        "state": "TX",
+        "share_pct": 9.6
+      },
+      {
+        "state": "GA",
+        "share_pct": 6.9
+      },
+      {
+        "state": "NY",
+        "share_pct": 5.3
+      }
+    ],
+    "Personal loan": [
+      {
+        "state": "CA",
+        "share_pct": 11.3
+      },
+      {
+        "state": "TX",
+        "share_pct": 10.5
+      },
+      {
+        "state": "FL",
+        "share_pct": 9.8
+      },
+      {
+        "state": "GA",
+        "share_pct": 5.4
+      },
+      {
+        "state": "NY",
+        "share_pct": 4.7
+      }
+    ]
+  },
+  "channel_share": {
+    "Vehicle loan": {
+      "Web": 88.8,
+      "Phone": 5.6,
+      "Referral": 4.2,
+      "Postal mail": 1.2,
+      "Fax": 0.1,
+      "Email": 0.0
+    },
+    "Personal loan": {
+      "Web": 86.4,
+      "Phone": 6.7,
+      "Referral": 5.2,
+      "Postal mail": 1.6,
+      "Fax": 0.1,
+      "Email": 0.0
+    }
+  },
+  "interval": [
+    {
+      "valid": 51341,
+      "negative": 0,
+      "missing": 0,
+      "mean_days": 3.07,
+      "loan_group": "Personal loan",
+      "median_days": 0.0,
+      "p90_days": 6.0,
+      "p99_days": 52.0,
+      "same_day_pct": 81.24
+    },
+    {
+      "valid": 105213,
+      "negative": 0,
+      "missing": 0,
+      "mean_days": 1.97,
+      "loan_group": "Vehicle loan",
+      "median_days": 0.0,
+      "p90_days": 1.0,
+      "p99_days": 46.0,
+      "same_day_pct": 86.35
+    }
+  ],
+  "interval_all_years": [
+    {
+      "valid": 63520,
+      "negative": 22,
+      "missing": 0,
+      "mean_days": 3.61,
+      "loan_group": "Personal loan",
+      "median_days": 0.0,
+      "p90_days": 7.0,
+      "p99_days": 53.0,
+      "same_day_pct": 70.58
+    },
+    {
+      "valid": 129211,
+      "negative": 116,
+      "missing": 0,
+      "mean_days": 2.33,
+      "loan_group": "Vehicle loan",
+      "median_days": 0.0,
+      "p90_days": 4.0,
+      "p99_days": 48.0,
+      "same_day_pct": 80.54
+    }
+  ]
+}

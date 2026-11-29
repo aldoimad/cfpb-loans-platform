@@ -1,0 +1,11 @@
+group_total,loan_group,company_response,complaints,share_pct
+51341,Personal loan,Closed with explanation,45665,88.94450828772327
+51341,Personal loan,Closed with non-monetary relief,2255,4.392201164761107
+51341,Personal loan,Closed with monetary relief,2247,4.3766190763717105
+51341,Personal loan,In progress,674,1.3127909468066457
+51341,Personal loan,Untimely response,500,0.9738805243372743
+105213,Vehicle loan,Closed with explanation,93946,89.2912472793286
+105213,Vehicle loan,Closed with non-monetary relief,6792,6.455476034330358
+105213,Vehicle loan,Closed with monetary relief,2907,2.7629665535627725
+105213,Vehicle loan,In progress,1079,1.0255386691758623
+105213,Vehicle loan,Untimely response,489,0.46477146360240656

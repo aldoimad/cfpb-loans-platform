@@ -1,0 +1,112 @@
+{
+ "_id_": {
+  "v": 2,
+  "key": [
+   [
+    "_id",
+    1
+   ]
+  ]
+ },
+ "ux_complaint_id": {
+  "v": 2,
+  "key": [
+   [
+    "complaint_id",
+    1
+   ]
+  ],
+  "unique": true
+ },
+ "ix_date": {
+  "v": 2,
+  "key": [
+   [
+    "date_received",
+    1
+   ]
+  ]
+ },
+ "ix_group_date": {
+  "v": 2,
+  "key": [
+   [
+    "loan_group",
+    1
+   ],
+   [
+    "date_received",
+    1
+   ]
+  ]
+ },
+ "ix_type_date": {
+  "v": 2,
+  "key": [
+   [
+    "loan_type",
+    1
+   ],
+   [
+    "date_received",
+    1
+   ]
+  ]
+ },
+ "ix_group_issuefamily_date": {
+  "v": 2,
+  "key": [
+   [
+    "loan_group",
+    1
+   ],
+   [
+    "issue_family",
+    1
+   ],
+   [
+    "date_received",
+    1
+   ]
+  ]
+ },
+ "ix_state_date": {
+  "v": 2,
+  "key": [
+   [
+    "state",
+    1
+   ],
+   [
+    "date_received",
+    1
+   ]
+  ]
+ },
+ "ix_channel_date": {
+  "v": 2,
+  "key": [
+   [
+    "submitted_via",
+    1
+   ],
+   [
+    "date_received",
+    1
+   ]
+  ]
+ },
+ "ix_company_group": {
+  "v": 2,
+  "key": [
+   [
+    "company",
+    1
+   ],
+   [
+    "loan_group",
+    1
+   ]
+  ]
+ }
+}
