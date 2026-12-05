@@ -40,11 +40,14 @@ def test_window_requires_hwm_or_explicit_bounds():
 
 
 def test_known_window_request_parameters():
-    params = dict((k, v) for k, v in C.CFPBApiClient.build_params("2026-11-01", "2026-11-01", 100, 50))
+    params = dict(C.CFPBApiClient.build_params("2026-11-01", "2026-11-01", 500, ["Vehicle loan or lease"]))
     assert params["date_received_min"] == params["date_received_max"] == "2026-11-01"
-    assert params["frm"] == "100" and params["size"] == "50" and params["no_aggs"] == "true"
-    products = [v for k, v in C.CFPBApiClient.build_params("a", "b", 0, 1) if k == "product"]
-    assert "Vehicle loan or lease" in products and len(products) == 3
+    assert params["size"] == "100"            # API maximum, larger requests are clamped
+    assert "format" not in params             # format=json makes the real API answer 404
+    assert "frm" not in params and params["no_aggs"] == "true"
+    paged = dict(C.CFPBApiClient.build_params("a", "b", 100, ["x"], search_after="2026-11-01_000000000123", frm=100))
+    assert paged["search_after"] == "2026-11-01_000000000123"
+    assert len(C.API_PRODUCTS) == 3
 
 
 # ------------------------------------------------------------------ HTTP behaviour
@@ -85,26 +88,49 @@ def test_parse_hits_variants_and_malformed():
 # ------------------------------------------------------------------ full runs
 @responses.activate
 def test_pagination_raw_storage_and_hwm(env):
-    # 1 day window, 120 records, page size 50 -> 3 pages
-    allrecs = [rec(i) for i in range(120)]
+    """250 hits for one product on one day: paged with search_after (test page size = 50)."""
+    import json
+    allrecs = [rec(i) for i in range(250, 0, -1)]
+    for r in allrecs:
+        r["_sort"] = ["2026-11-20", f"{int(r['complaint_id']):012d}"]
 
     def cb(request):
-        frm = int(request.params["frm"])
-        import json
-        return 200, {}, json.dumps(page(allrecs[frm:frm + 50], 120))
+        q = request.params
+        prod = q.get("product")
+        sel = allrecs if prod == "Vehicle loan or lease" else []
+        after = q.get("search_after")
+        if after:
+            sel = [r for r in sel if "_".join(r["_sort"]) < after]
+        page_ = sel[:int(q["size"])]
+        return 200, {}, json.dumps({"hits": {"total": {"value": len(allrecs) if prod == "Vehicle loan or lease" else 0},
+                                             "hits": [{"_source": r, "sort": r["_sort"]} for r in page_]}})
     responses.add_callback(responses.GET, URL, callback=cb)
-    set_high_water_mark(env.db, "2026-11-20", "seed")
-    from config.settings import get_settings
-    s = get_settings()
-    doc = C.collect(today=date(2026, 11, 20), client=client(), store=env.store, db=env.db)
+    doc = C.collect("2026-11-20", "2026-11-20", today=date(2026, 11, 29), client=client(), store=env.store, db=env.db)
+    assert doc["status"] == "success" and doc["record_count"] == 250
+    veh = [p for p in doc["pagination_state"] if p["product"] == "Vehicle loan or lease"]
+    assert [p["returned"] for p in veh] == [50] * 5 and veh[1]["search_after"]
+    assert doc["incomplete_slices"] == []
+    assert len([k for k in env.store.list(doc["raw_prefix"]) if "/response_" in k]) == 7  # 5 + 1 + 1
+
+
+@responses.activate
+def test_slice_without_paging_support_is_flagged_incomplete(env):
+    """If the API ignores paging (same first page again), the slice is flagged, not looped."""
+    import json
+    first = [rec(i) for i in range(100)]
+    responses.add(responses.GET, URL, json={"hits": {"total": {"value": 150}, "hits": [{"_source": r} for r in first]}})
+    doc = C.collect("2026-11-20", "2026-11-20", today=date(2026, 11, 29), client=client(), store=env.store, db=env.db)
     assert doc["status"] == "success"
-    # window = hwm-5 .. min(today, hwm+10) = 11-15..11-20: 6 days; only requests for 11-20 return data
-    # (the callback returns the same data for every day, so 6 x 3 pages)
-    assert doc["pages"] == 18 and doc["record_count"] == 720
-    keys = env.store.list(doc["raw_prefix"])
-    assert len([k for k in keys if "/response_" in k]) == 18 and any(k.endswith("manifest.json") for k in keys)
-    assert get_high_water_mark(env.db)["value"] == "2026-11-20"
-    assert s.api_page_size == 50
+    assert {s["product"] for s in doc["incomplete_slices"]} == set(C.API_PRODUCTS)
+
+
+@responses.activate
+def test_hwm_advances_after_scheduled_success(env):
+    responses.add(responses.GET, URL, json=page([], 0))
+    set_high_water_mark(env.db, "2026-11-20", "seed")
+    doc = C.collect(today=date(2026, 11, 22), client=client(), store=env.store, db=env.db)
+    assert doc["status"] == "success_empty"
+    assert get_high_water_mark(env.db)["value"] == "2026-11-22"
 
 
 @responses.activate
@@ -112,8 +138,8 @@ def test_empty_response_is_success_empty_and_stored(env):
     responses.add(responses.GET, URL, json=page([], 0))
     doc = C.collect("2026-11-01", "2026-11-02", today=date(2026, 11, 29), client=client(),
                     store=env.store, db=env.db)
-    assert doc["status"] == "success_empty" and doc["pages"] == 2 and doc["record_count"] == 0
-    assert len([k for k in env.store.list(doc["raw_prefix"]) if "/response_" in k]) == 2
+    assert doc["status"] == "success_empty" and doc["pages"] == 6 and doc["record_count"] == 0  # 2 days x 3 products
+    assert len([k for k in env.store.list(doc["raw_prefix"]) if "/response_" in k]) == 6
 
 
 @responses.activate
@@ -133,7 +159,7 @@ def test_malformed_payload_fails_run_but_raw_is_kept(env):
     doc = C.collect("2026-11-01", "2026-11-01", today=date(2026, 11, 29), client=client(),
                     store=env.store, db=env.db)
     assert doc["status"] == "failed"
-    assert len(doc["raw_object_paths"]) == 1  # stored before parsing
+    assert len(doc["raw_object_paths"]) == 1  # stored before parsing (first slice)
 
 
 @responses.activate

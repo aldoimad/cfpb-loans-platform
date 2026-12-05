@@ -61,17 +61,31 @@ def make_handler(records: list[dict], fail_first: int):
                 self.wfile.write(b"temporarily unavailable (injected)")
                 return
             q = parse_qs(urlparse(self.path).query)
+            if q.get("format", [""])[0] not in ("", "csv"):
+                self.send_response(404)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"detail":"Not found."}')  # same as the real API
+                return
             dmin = q.get("date_received_min", [""])[0]
             dmax = q.get("date_received_max", ["9999"])[0]
             products = set(q.get("product", []))
-            frm, size = int(q.get("frm", ["0"])[0]), int(q.get("size", ["25"])[0])
+            size = int(q.get("size", ["25"])[0])
             sel = [r for r in records
                    if dmin <= (r.get("date_received") or "")[:10] <= dmax
                    and (not products or r.get("product") in products)]
-            sel.sort(key=lambda r: (r.get("date_received") or "", r.get("complaint_id") or ""), reverse=True)
-            page = sel[frm:frm + size]
+            def num(r):
+                v = str(r.get("complaint_id") or "")
+                return int(v) if v.isdigit() else 0
+            sel.sort(key=lambda r: (r.get("date_received") or "", num(r)), reverse=True)
+            sk = lambda r: f"{(r.get('date_received') or '')[:10]}_{num(r):012d}"
+            after = q.get("search_after", [None])[0]
+            if after:
+                sel_page = [r for r in sel if sk(r) < after][:min(size, 100)]
+            else:
+                sel_page = sel[:min(size, 100)]  # like the real API: offsets are not honoured
             body = {"hits": {"total": {"value": len(sel), "relation": "eq"},
-                             "hits": [{"_source": r} for r in page]}}
+                             "hits": [{"_source": r, "sort": sk(r).split("_")} for r in sel_page]}}
             data = json.dumps(body).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
